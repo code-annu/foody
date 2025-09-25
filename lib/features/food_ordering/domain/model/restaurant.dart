@@ -1,18 +1,27 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'restaurant.freezed.dart';
+import 'food_item.dart';
 
 part 'restaurant.g.dart';
 
-@freezed
-sealed class Restaurant with _$Restaurant {
-  const factory Restaurant({
-    required id,
-    required name,
-    required distance,
-    required address,
-    required items,
-  }) = _Restaurant;
+@JsonSerializable()
+class Restaurant {
+  final int id;
+  final String name;
+  final int distance;
+  final String address;
+  final List<FoodItem> items;
 
-  factory Restaurant.fromJson(Map<String, dynamic> json) => _$RestaurantFromJson(json);
+  Restaurant({
+    required this.id,
+    required this.name,
+    required this.distance,
+    required this.address,
+    required this.items,
+  });
+
+  factory Restaurant.fromJson(Map<String, dynamic> json) =>
+      _$RestaurantFromJson(json);
+
+  Map<String, dynamic> toJson() => _$RestaurantToJson(this);
 }

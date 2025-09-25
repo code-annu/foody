@@ -30,10 +30,6 @@ class MyApp extends StatelessWidget {
       theme: brightness == Brightness.light ? theme.light() : theme.dark(),
       debugShowCheckedModeBanner: false,
       routerConfig: foodOrderingRouter,
-      // home: BlocProvider(
-      //   create: (context) => RestaurantBloc(),
-      //   child: RestaurantsPage(onRestaurantClick: (restaurant) {}),
-      // ),
     );
   }
 }

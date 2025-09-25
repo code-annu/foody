@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:foody/core/widgets/loading_widget.dart';
 import 'package:foody/features/food_ordering/domain/model/restaurant.dart';
 import 'package:foody/features/food_ordering/presentation/bloc/restaurant/restaurant_bloc.dart';
 import 'package:foody/features/food_ordering/presentation/widgets/restaurant_widget.dart';
@@ -49,27 +50,10 @@ class _RestaurantsPageState extends State<RestaurantsPage> {
           );
         }
         if (state is FetchedNearByRestaurantsFailureState) {
-          return _buildErrorWidget(state.message);
+          return ErrorWidget(state.message);
         }
-        return _buildLoadingWidget();
+        return LoadingWidget();
       },
-    );
-  }
-
-  Widget _buildLoadingWidget() {
-    return Center(
-      child: CircularProgressIndicator(
-        color: Theme.of(context).colorScheme.primaryContainer,
-      ),
-    );
-  }
-
-  Widget _buildErrorWidget(String error) {
-    return Text(
-      error,
-      style: Theme.of(context).textTheme.titleLarge!.copyWith(
-        color: Theme.of(context).colorScheme.error,
-      ),
     );
   }
 }

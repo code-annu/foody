@@ -59,7 +59,7 @@ Restaurant Detail & Menu: Show menu items, restaurant info
 At each step, loading states, error states, empty states are handled gracefully.
 
 #Clone the repository:
--> git clone https://github.com/your-username/foodie_workflow_flutter.git
+-> git clone https://github.com/code-annu/foody
 -> cd foodie_workflow_flutter
 
 #Fetch dependencies:
